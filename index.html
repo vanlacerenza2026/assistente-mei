@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assistente para equipes</title>
+<meta name="claude:search" content="Página de apresentação de um assistente de conversa que responde dúvidas da equipe usando o material da própria empresa. Mostra uma conversa de exemplo sobre MEI em um celular, explica como funciona, a opção de usar o código-fonte do sistema como fonte, os cuidados com dados e leva para a demonstração aberta no Telegram. Visual branco com faixa verde.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eef7f1);--mist:light-dark(#eafaf2,#0e2419);--band:light-dark(#00a862,#006b40);--onband:light-dark(#06170e,#f2fff8);--line:light-dark(#0b0b1026,#eef7f133);--soft:light-dark(#3f4a45,#b5c9bd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,54px)}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:21px;margin-bottom:8px}
+p{margin:0;max-width:62ch}a{color:inherit}
+.band{padding:clamp(36px,6vw,76px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+.hero{background:var(--band);color:var(--onband)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(28px,5vw,72px);align-items:center}
+.hero p{font-size:19px;margin:20px 0 28px}.hero small{display:block;margin-top:16px;font-size:15px}
+.btn{display:inline-block;background:#0b0b10;color:#fff;font-weight:600;text-decoration:none;padding:14px 22px;border-radius:10px}
+.btn:hover{background:#26262e}.btn:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+figure{margin:0}figcaption{font-size:14px;margin-top:12px}
+.phone{background:#0b0b10;border-radius:38px;padding:11px;box-shadow:0 18px 0 -6px #0003}
+.scr{background:#dfeee5;color:#0b0b10;border-radius:28px;overflow:hidden;font-size:14.5px;line-height:1.42}
+.scr header{background:#fff;padding:14px 18px;font-weight:600}.scr header span{display:block;font-weight:400;font-size:13px;color:#4a5750}
+.msgs{padding:14px 12px 18px;display:grid;gap:9px}
+.msgs div{background:#fff;border-radius:14px 14px 14px 4px;padding:9px 12px;max-width:90%;justify-self:start}
+.msgs .me{background:#b9f0d3;border-radius:14px 14px 4px 14px;justify-self:end}
+.msgs q{display:block;margin:6px 0;padding-left:9px;border-left:2px solid #00a862}
+.msgs i{font-style:normal;font-size:13px;color:#4a5750;display:block}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,4vw,48px);margin-top:32px}
+.three>div,.uses li{border-top:2px solid var(--ink);padding-top:16px}
+.mist{background:var(--mist)}
+.uses{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(22px,4vw,48px)}
+.uses b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:20px;margin-bottom:4px}
+.code{padding-top:0}.code .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;border-top:2px solid var(--ink);padding-top:clamp(32px,5vw,56px)}
+.code p{margin-top:16px}dl{margin:0;display:grid;gap:14px}dl div{background:var(--mist);border-radius:14px;padding:20px 22px}dl .on{background:var(--band);color:var(--onband)}
+dt{font:700 21px/1.2 "Space Grotesk",Inter,sans-serif;margin-bottom:6px}dd{margin:0}
+.end p{margin:16px 0 26px}
+footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}footer p{max-width:90ch;margin-bottom:8px}
+@media(max-width:820px){.hero .in,.three,.code .in{grid-template-columns:minmax(0,1fr)}.phone{max-width:400px;margin:auto}}
+@media(max-width:560px){.uses{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<section class="band hero"><div class="in"><div>
+<h1>O manual da sua empresa, respondendo no celular</h1>
+<p>Sua equipe pergunta por texto ou áudio. O assistente procura no material da empresa, responde e mostra de onde tirou a resposta.</p>
+<a class="btn" href="https://t.me/assistente_mei_demo_bot">Testar no Telegram</a>
+<small>Esta é a versão 1: demonstração gratuita e aberta, sobre MEI. Precisa ter o Telegram instalado.</small></div>
+<figure><div class="phone"><div class="scr"><header>Assistente MEI Demo<span>robô</span></header><div class="msgs">
+<div class="me">Chegou um boleto pelo correio por eu ser MEI. Pago?</div>
+<div>Não pague boletos de associações ou sindicatos enviados pelo correio, pois eles não são obrigatórios para quem é MEI.<q>Caso receba este tipo de cobrança NÃO efetue o pagamento, uma vez que ela é indevida.</q><i>Fonte: Portal do Empreendedor</i></div>
+<div class="me">Quanto vai ser o DAS em 2027?</div>
+<div>Não encontrei isso na base de conhecimento. Como os valores são atualizados anualmente com base no salário mínimo, consulte o Portal do Empreendedor para verificar os valores vigentes.</div>
+</div></div></div><figcaption>Respostas reais da demonstração, encurtadas para caber na tela.</figcaption></figure></div></section>
+
+<section class="band"><div class="in"><h2>Como fica na sua empresa</h2><div class="three">
+<div><h3>Você separa o material</h3><p>Manuais, perguntas frequentes, procedimentos e links de vídeos que a equipe já usa.</p></div>
+<div><h3>Eu monto o assistente</h3><p>Organizo o conteúdo, ajusto o jeito de responder e testo com dúvidas reais, inclusive pegadinhas.</p></div>
+<div><h3>A equipe pergunta</h3><p>Cada pessoa entra com uma senha de acesso. As dúvidas ficam registradas e mostram o que falta no manual.</p></div>
+</div></div></section>
+
+<section class="band code"><div class="in"><div><h2>E se o manual for o próprio sistema?</h2>
+<p>A versão 1 responde a partir de uma base de conhecimento. Dependendo do projeto, podemos combinar que a fonte seja o código-fonte do sistema da sua empresa.</p>
+<p>O diferencial: quando o sistema muda, o assistente consulta o código atual. Você não precisa reescrever o manual a cada mudança.</p></div>
+<dl><div><dt>Versão 1</dt><dd>Usa manuais, perguntas frequentes e links de vídeos. Precisa ser atualizada quando o conteúdo muda.</dd></div>
+<div class="on"><dt>Projeto com código-fonte</dt><dd>Consulta o código do sistema, só para leitura, sem alterar nada. Escopo, acesso, sigilo e prazo são combinados antes.</dd></div></dl></div></section>
+
+<section class="band mist"><div class="in"><h2>Onde ele ajuda mais</h2><ul class="uses">
+<li><b>Contabilidade</b>Dúvidas que se repetem todo mês, como guias, prazos e notas fiscais.</li>
+<li><b>Suporte técnico</b>Passo a passo do sistema, sem parar um colega para perguntar.</li>
+<li><b>Franquias e lojas</b>O mesmo procedimento para todas as unidades.</li>
+<li><b>Gente nova na equipe</b>Quem está começando pergunta sem vergonha, a qualquer hora.</li></ul></div></section>
+
+<section class="band"><div class="in"><h2>Cuidados com a informação</h2><div class="three">
+<div><h3>Orientado a não inventar</h3><p>Se a resposta não está no material, ele avisa. Como toda inteligência artificial, pode errar, por isso mostra a fonte para conferir.</p></div>
+<div><h3>Cada empresa separada</h3><p>O conteúdo, os acessos e os registros de uma empresa não se misturam com os de outra.</p></div>
+<div><h3>Sem letra miúda</h3><p>As perguntas passam por serviços de inteligência artificial do Google e da Groq. Senhas e dados de clientes não devem entrar no material.</p></div>
+</div></div></section>
+
+<section class="band hero end"><div class="in" style="display:block"><h2>Faça uma pergunta difícil para ele</h2>
+<p>Teste com a demonstração sobre MEI. Se gostar, responda a mensagem de quem te enviou esta página para conversar sobre o material da sua empresa.</p>
+<a class="btn" href="https://t.me/assistente_mei_demo_bot">Abrir a demonstração</a></div></section>
+
+<footer class="band" style="padding-block:28px"><div class="in"><p>Demonstração independente, sem vínculo com o governo federal nem com o Sebrae. Não substitui um contador.</p>
+<p>Textos sobre MEI: <a href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/perguntas-frequentes">Portal do Empreendedor</a>, licença <a href="https://creativecommons.org/licenses/by-nd/3.0/deed.pt_BR">Creative Commons BY-ND 3.0</a>. Na demonstração, não envie CPF, CNPJ, senhas nem dados bancários: as perguntas ficam guardadas para melhorar o robô.</p></div></footer>
+</body></html>
